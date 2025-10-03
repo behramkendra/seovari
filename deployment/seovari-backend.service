@@ -1,0 +1,32 @@
+[Unit]
+Description=SEO Vari Backend (Laravel)
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/seovari/backend
+ExecStart=/usr/bin/php artisan serve --host=0.0.0.0 --port=8000
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=seovari-backend
+
+# Environment variables
+Environment=APP_ENV=production
+Environment=APP_DEBUG=false
+Environment=APP_URL=http://localhost:8000
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/seovari/backend/storage
+ReadWritePaths=/var/www/seovari/backend/bootstrap/cache
+
+[Install]
+WantedBy=multi-user.target
+

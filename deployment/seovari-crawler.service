@@ -1,0 +1,35 @@
+[Unit]
+Description=SEO Vari SERP Crawler (Node.js)
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/seovari/serp-crawler
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=seovari-crawler
+
+# Environment variables
+Environment=NODE_ENV=production
+Environment=PORT=3001
+Environment=DB_HOST=localhost
+Environment=DB_PORT=3306
+Environment=DB_DATABASE=seovari_db
+Environment=DB_USERNAME=seovari_user
+Environment=DB_PASSWORD=SecurePassword123!
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/seovari/serp-crawler/logs
+
+[Install]
+WantedBy=multi-user.target
+
